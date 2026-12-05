@@ -19,5 +19,6 @@
 - [x] ローカルで該当箇所の yaml 構文を確認（actionlint 相当のチェック）
 - [x] docs/TODO.md 更新（本修正はユーザー向け機能追加ではないため対象外と判断）
 - [x] README.md 更新（CI 内部の修正のため対象外と判断）
-- [ ] commit → push → PR 作成
-- [ ] CI green を確認（既存 open PR #121 側は別ブランチのため追従は別対応）
+- [x] commit → push → PR 作成（#122）
+- [x] CI green を確認（全ジョブ pass。既存 open PR #121 は dependabot 管理ブランチのため、
+      main merge 後に rebase されれば自動的に解消される想定。別対応は不要と判断）
