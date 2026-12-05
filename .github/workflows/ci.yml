@@ -170,6 +170,12 @@ jobs:
     name: Dogfooding-python (maturin + pytest)
     needs: test
     runs-on: ubuntu-latest
+    env:
+      # NOTE: packages/pypi/Cargo.toml の pyo3 = "0.22" は CPython 3.13 までしか
+      #       サポートしない。ランナーに 3.14 等の新しい Python が追加されても
+      #       uv がそれを自動選択して maturin ビルドが落ちないよう固定する。
+      #       参考: https://github.com/makinzm/mille/actions/runs/43549548084/job/132309135484
+      UV_PYTHON: "3.13"
     steps:
       - uses: actions/checkout@v7
 
