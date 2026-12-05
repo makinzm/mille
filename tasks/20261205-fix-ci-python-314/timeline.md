@@ -15,3 +15,12 @@
 - このタスクは CI ワークフローのみの変更であり、ユーザー向け機能・CLI オプション追加ではないため
   `docs/TODO.md` / `README.md` の更新は対象外と判断（pr-workflow.md のチェックリストは
   機能追加時のドキュメント更新を想定したもの）。
+- lint/formatter: 変更対象は `.github/workflows/ci.yml`（YAML）と `tasks/` 配下の Markdown のみで、
+  Rust (`*.rs`) / Python (`*.py`) ソースは一切変更していないため `cargo clippy` / `cargo fmt --check` /
+  `ruff` / `mypy` は対象外。本リポジトリで YAML に対応する lint は `actionlint` であり、
+  実装後に再実行して確認した:
+  ```
+  $ actionlint .github/workflows/ci.yml
+  exit code: 0
+  ```
+  （出力なし = 警告・エラーともになし）。
